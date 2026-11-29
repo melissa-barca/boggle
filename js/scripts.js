@@ -12,7 +12,7 @@ $(document).ready(function() {
     var dictionary;
     $.get(file, function(data){
       $.getScript('./../js/trie.js', function() {
-        dictionary = data.split('\n');
+        dictionary = data.split(/\r?\n/);
         var trie = new Trie();
         trie.addList(dictionary);
         let words = findWords(boggle, trie);
@@ -43,6 +43,8 @@ const findWords = (boggle, trie) => {
 };
 
 const recursiveFindWords = (boggle, trie, words, visited, row, col, str) => {
+    if (!boggle[row][col])
+      return;
     visited[row][col] = 1; 
     str = str + boggle[row][col]; 
     let classify = trie.isPrefixOrWord(str);
@@ -67,7 +69,7 @@ const prettyJSON = (value) => {
 }
 
 function alphaOnly(event) {
-  var key = event.keyCode;`enter code here`
-  return ((key >= 65 && key <= 90) || key == 8);
+  var key = event.keyCode;
+  return ((key >= 65 && key <= 90) || key == 8 || key == 9);
 };
 
